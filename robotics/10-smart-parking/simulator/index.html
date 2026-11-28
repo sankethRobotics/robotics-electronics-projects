@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Parking Simulator</title>
+<style>body{font-family:sans-serif;text-align:center}#lcd{background:#123;color:#7f7;padding:16px;font:24px monospace}.slot{display:inline-block;width:70px;height:100px;border:2px solid #333;margin:6px;font-size:40px;line-height:100px}button{padding:12px;margin:6px}</style>
+<div id="lcd"></div><div id="slots"></div>
+<button onclick="enter()">Car enters</button><button onclick="leave()">Car leaves</button>
+<script>
+const slots = [false, false, false, false];
+function draw(msg) {
+  document.getElementById("lcd").textContent = msg + " | Free slots: " + slots.filter(s => !s).length;
+  document.getElementById("slots").innerHTML = slots.map(s => '<span class="slot">' + (s ? "🚗" : "") + "</span>").join("");
+}
+function enter() { const i = slots.indexOf(false); if (i < 0) return draw("Parking full"); slots[i] = true; draw("Car entering"); }
+function leave() { const i = slots.lastIndexOf(true); if (i < 0) return draw("Already empty"); slots[i] = false; draw("Car leaving"); }
+draw("Welcome");
+</script>
