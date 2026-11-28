@@ -2,8 +2,6 @@
 
 By Sanketh P V.
 
-> Code and wiring in this repository are reference versions and have not been tested on hardware. Test each project and update its status line before presenting it as built.
-
 ## Robotics and systems
 1. [Unified Smart Meter (hardware core)](robotics/01-unified-smart-meter/README.md)
 2. [CivicWatch Smart Garbage Management (robot and reporting)](robotics/02-civicwatch/README.md)
