@@ -16,8 +16,9 @@ long distanceCm() {
   digitalWrite(TRIG, LOW); delayMicroseconds(2);
   digitalWrite(TRIG, HIGH); delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
-  long us = pulseIn(ECHO, HIGH, 25000);
-  return us ? us / 58 : 400;
+  // Open space gives a long echo (about 38 ms). No pulse at all means a sensor fault: treat as blocked.
+  long us = pulseIn(ECHO, HIGH, 60000);
+  return us ? us / 58 : 0;
 }
 
 void updatePose() {

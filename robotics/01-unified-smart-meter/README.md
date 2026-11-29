@@ -2,7 +2,7 @@
 
 Measures DC electricity use per load and water volume, switches loads with relays and sends readings through an ESP32 to a local server.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Updated after testing; retest needed.
 
 ## Components
 - Arduino Uno, ESP32 dev module
@@ -42,5 +42,5 @@ See [docs/wiring.md](docs/wiring.md).
 ## Notes, safety and limits
 - This is the measurement core only. It does not include the full web platform (login, billing, ML, assistant).
 - Relay D7 (protection) is left released; add your fault logic. Pins D10 (fan) and A0 (smoke) are choices made here; match them to your build.
-- Flow pulses are polled, so check accuracy against a measuring jug.
+- Flow pulses are sampled by a timer interrupt; check accuracy against a measuring jug.
 - Low-voltage DC only. Fuse the 12V rail and keep water away from electronics.

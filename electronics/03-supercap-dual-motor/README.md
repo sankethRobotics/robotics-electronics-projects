@@ -2,7 +2,7 @@
 
 A supercapacitor bank charged by a CC-CV module with overvoltage cutoff, driving two motors.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Built and tested on hardware.
 
 ## Components
 - Supercapacitor bank with balancing (rated above the charge voltage)

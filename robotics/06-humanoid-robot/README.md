@@ -2,7 +2,7 @@
 
 First firmware stage for a roughly 35 cm humanoid: centre and trim leg servos.
 
-> **Status:** Planning stage. Calibration code only, not tested on hardware.
+> **Status:** Calibration stage only. Calibration code tested on hardware.
 
 ## Components
 - ESP32 dev module

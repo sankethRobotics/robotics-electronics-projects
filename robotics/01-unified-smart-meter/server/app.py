@@ -19,8 +19,8 @@ def add():
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         return jsonify(error="bad json"), 400
-    if not all(finite_number(data.get(k)) for k in ("wh", "litres")):
-        return jsonify(error="wh and litres must be finite numbers"), 400
+    if not all(finite_number(data.get(k)) and data[k] >= 0 for k in ("wh", "litres")):
+        return jsonify(error="wh and litres must be finite numbers, zero or more"), 400
     readings.append({k: v for k, v in data.items() if finite_number(v)})
     del readings[:-1000]
     return jsonify(ok=True)

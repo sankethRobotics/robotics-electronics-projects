@@ -2,6 +2,8 @@
 
 By Sanketh P V.
 
+> Each project page shows its test status. Projects marked "retest needed" had code changes after testing.
+
 ## Robotics and systems
 1. [Unified Smart Meter (hardware core)](robotics/01-unified-smart-meter/README.md)
 2. [CivicWatch Smart Garbage Management (robot and reporting)](robotics/02-civicwatch/README.md)
@@ -16,7 +18,7 @@ By Sanketh P V.
 
 ## Electronics
 1. [3S Li-ion Battery Pack with BMS](electronics/01-3s-bms-pack/README.md)
-2. [Battery vs Supercapacitor Dashboard](electronics/02-battery-vs-supercap-dashboard/README.md)
+2. [Battery vs Supercapacitor Monitor](electronics/02-battery-vs-supercap-dashboard/README.md)
 3. [Supercapacitor-Powered Dual Motor System](electronics/03-supercap-dual-motor/README.md)
 4. [Solar Charging Circuit (TP4056 + MT3608)](electronics/04-solar-charger/README.md)
 5. [PV Supply Simulation (simplified model)](electronics/05-pv-supply-simulation/README.md)

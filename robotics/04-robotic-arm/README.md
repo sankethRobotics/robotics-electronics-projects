@@ -2,7 +2,7 @@
 
 Servo arm driven by a PCA9685 and controlled over Bluetooth.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Updated after testing; retest needed.
 
 ## Components
 - Arduino Uno

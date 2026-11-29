@@ -2,7 +2,7 @@
 
 Turns a pump on and off from the Blynk phone app, with speed control.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Built and tested on hardware.
 
 ## Components
 - ESP32

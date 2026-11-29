@@ -2,7 +2,7 @@
 
 Shows temperature, humidity and rain status with a buzzer alert.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Built and tested on hardware.
 
 ## Components
 - Arduino Uno

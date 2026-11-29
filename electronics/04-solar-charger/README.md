@@ -2,7 +2,7 @@
 
 Charges one Li-ion cell from a small solar panel and boosts it to 5V.
 
-> **Status:** Reference wiring. Not yet tested on hardware.
+> **Status:** Built and tested on hardware.
 
 ## Components
 - 5-6V solar panel

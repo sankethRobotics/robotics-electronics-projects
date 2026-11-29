@@ -2,7 +2,7 @@
 
 Passes an ESP32 PWM signal to a 12V circuit with electrical isolation.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Built and tested on hardware.
 
 ## Components
 - ESP32

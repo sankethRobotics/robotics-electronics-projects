@@ -2,7 +2,7 @@
 
 A two-motor robot that turns towards a flame, sprays water with a pump and sends an SMS alert.
 
-> **Status:** reference code and wiring. Not yet tested on hardware.
+> **Status:** Updated after testing; retest needed.
 
 ## Features
 - Two flame sensors for left/right direction
@@ -34,6 +34,8 @@ A two-motor robot that turns towards a flame, sprays water with a pump and sends
 | Yes | Yes | Stop and run pump |
 
 Smoke alone sends a warning SMS and does not start the pump. The bot does not drive forward; it aims and sprays from where it stands.
+
+Flame detection and the pump work from power-up. Smoke detection and SMS start after a 30 s warm-up.
 
 ## Files
 ```

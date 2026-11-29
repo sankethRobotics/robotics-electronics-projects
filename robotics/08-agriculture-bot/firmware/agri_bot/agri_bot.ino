@@ -5,6 +5,8 @@ AF_DCMotor m1(1), m2(2), m3(3), m4(4);
 const byte SOIL = A0, TRIG = A1, ECHO = A2, PUMP = A3;
 int dryValue, wetValue;
 unsigned long lastWater = 0;
+const byte MAX_DRY_RUNS = 3;  // pump runs in a row without the soil reading wet; adjust to suit
+byte dryRuns = 0;
 const int MIN_GAP = 50;  // TODO: check this suits your soil sensor
 
 bool validCalibration(int dry, int wet) {
@@ -32,8 +34,9 @@ long distanceCm() {
   digitalWrite(TRIG, LOW); delayMicroseconds(2);
   digitalWrite(TRIG, HIGH); delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
-  long us = pulseIn(ECHO, HIGH, 25000);
-  return us ? us / 58 : 400;
+  // Open space gives a long echo (about 38 ms). No pulse at all means a sensor fault: treat as blocked.
+  long us = pulseIn(ECHO, HIGH, 60000);
+  return us ? us / 58 : 0;
 }
 
 void setup() {
@@ -55,12 +58,14 @@ void loop() {
     if (c == 'w') saveCalibration(dryValue, analogRead(SOIL));
   }
   int moisture = constrain(map(analogRead(SOIL), dryValue, wetValue, 0, 100), 0, 100);
-  if (moisture < 35 && millis() - lastWater > 10000) {
+  if (moisture >= 35) dryRuns = 0;
+  if (moisture < 35 && dryRuns < MAX_DRY_RUNS && millis() - lastWater > 10000) {
     drive(RELEASE);
     digitalWrite(PUMP, LOW);
     delay(2000);
     digitalWrite(PUMP, HIGH);
     lastWater = millis();
+    if (++dryRuns == MAX_DRY_RUNS) Serial.println(F("Pump stopped: soil still dry. Check probe and water, then reset."));
   }
   drive(distanceCm() < 20 ? RELEASE : FORWARD);
   delay(200);

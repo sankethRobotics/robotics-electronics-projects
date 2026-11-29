@@ -2,7 +2,7 @@
 
 PD-controlled line follower using Teensy 3.6 and a QTR reflectance array.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Built and tested on hardware.
 
 ## Components
 - Teensy 3.6

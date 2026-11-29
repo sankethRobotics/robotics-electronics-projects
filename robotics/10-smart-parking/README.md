@@ -2,7 +2,7 @@
 
 Counts cars at entry and exit, shows free slots and controls a gate.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Updated after testing; retest needed.
 
 ## Components
 - Arduino Uno
@@ -12,7 +12,7 @@ Counts cars at entry and exit, shows free slots and controls a gate.
 
 ## How it works
 - Entry opens the gate only if a slot is free.
-- Exit frees a slot.
+- Exit frees a slot. If the lot is counted as empty, the exit gate stays closed.
 - `simulator/index.html` demonstrates the same logic in a browser.
 
 ## Circuit diagram

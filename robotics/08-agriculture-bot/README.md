@@ -2,7 +2,7 @@
 
 Drives along a row, waters when soil is dry and stops for obstacles.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Updated after testing; retest needed.
 
 ## Components
 - Arduino Uno
@@ -13,7 +13,7 @@ Drives along a row, waters when soil is dry and stops for obstacles.
 
 ## How it works
 - Send `d` with the probe in dry soil and `w` in wet soil to store calibration in EEPROM. A reading less than 50 counts from the other value is rejected.
-- Dry soil: stop and pump for 2 s, then wait for water to soak in.
+- Dry soil: stop and pump for 2 s, then wait for water to soak in. After 3 runs with the soil still dry, the pump stays off until the soil reads wet or the board is reset.
 - Obstacle closer than 20 cm: stop.
 
 ## Circuit diagram

@@ -2,7 +2,7 @@
 
 One ESP32 reads a joystick and drives another ESP32 car without a router.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Built and tested on hardware.
 
 ## Components
 - 2 x ESP32

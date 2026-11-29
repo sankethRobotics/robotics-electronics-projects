@@ -24,3 +24,4 @@ const unsigned long PUMP_MAX_MS     = 10000;
 const unsigned long PUMP_REST_MS    = 3000;
 const unsigned long SMS_COOLDOWN_MS = 60000;
 const byte CONFIRM_COUNT            = 3;
+const unsigned long WARMUP_MS      = 30000;  // smoke sensor and GSM start-up

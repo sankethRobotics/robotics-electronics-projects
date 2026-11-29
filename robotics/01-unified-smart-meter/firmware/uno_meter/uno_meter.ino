@@ -14,8 +14,17 @@ const int SMOKE_LIMIT = 350;
 const float PULSES_PER_LITRE = 450.0;
 
 float wh1 = 0, wh2 = 0, whMain = 0;
-unsigned long pulses = 0, last = 0;
+volatile unsigned long pulses = 0;
+unsigned long last = 0;
 bool lastFlow = HIGH;
+
+// Samples the flow sensor about every 1 ms (shares Timer0 with millis), so pulses
+// are still counted while the loop is busy with serial and I2C.
+ISR(TIMER0_COMPA_vect) {
+  bool f = digitalRead(FLOW);
+  if (f == LOW && lastFlow == HIGH) pulses++;
+  lastFlow = f;
+}
 
 void setup() {
   const byte relays[] = {R_B1, R_B2, R_VALVE, R_PROT, R_MASTER, R_FAN};
@@ -31,6 +40,8 @@ void setup() {
   bulb2.setMaxCurrentShunt(0.8, 0.1);
   mainMeter.begin();
   digitalWrite(R_MASTER, ON);
+  OCR0A = 128;
+  TIMSK0 |= _BV(OCIE0A);
   last = millis();
 }
 
@@ -45,9 +56,6 @@ void command(String c) {
 }
 
 void loop() {
-  bool f = digitalRead(FLOW);
-  if (f == LOW && lastFlow == HIGH) pulses++;
-  lastFlow = f;
   if (Serial.available()) command(Serial.readStringUntil('\n'));
 
   unsigned long now = millis();
@@ -67,9 +75,13 @@ void loop() {
   digitalWrite(R_FAN, alarm ? ON : OFF);
   digitalWrite(BUZZ, alarm);
 
+  noInterrupts();
+  unsigned long count = pulses;
+  interrupts();
+
   String j = "{\"p1\":" + String(p1) + ",\"p2\":" + String(p2) + ",\"pm\":" + String(pm)
     + ",\"wh1\":" + String(wh1, 4) + ",\"wh2\":" + String(wh2, 4) + ",\"wh\":" + String(whMain, 4)
-    + ",\"litres\":" + String(pulses / PULSES_PER_LITRE, 3) + ",\"smoke\":" + String(smoke) + ",\"fan\":" + String(alarm) + "}";
+    + ",\"litres\":" + String(count / PULSES_PER_LITRE, 3) + ",\"smoke\":" + String(smoke) + ",\"fan\":" + String(alarm) + "}";
   esp.println(j);
   Serial.println(j);
 }

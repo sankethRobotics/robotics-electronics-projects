@@ -2,7 +2,7 @@
 
 Indoor 4-wheel robot with obstacle avoidance, a suction fan and wheel-encoder position estimate.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Updated after testing; retest needed.
 
 ## Components
 - ESP32

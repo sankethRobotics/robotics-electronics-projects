@@ -2,7 +2,7 @@
 
 Opens a servo latch when the right PIN is entered.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Built and tested on hardware.
 
 ## Components
 - Arduino Uno

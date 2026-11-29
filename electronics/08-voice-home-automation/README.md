@@ -1,8 +1,8 @@
 # Voice-Controlled Home Automation
 
-Voice commands from a phone switch a 12V bulb and fan.
+Voice commands from a phone set the brightness of a 12V bulb and the speed of a 12V fan.
 
-> **Status:** Reference code and wiring. Not yet tested on hardware.
+> **Status:** Built and tested on hardware.
 
 ## Components
 - Arduino Uno
@@ -12,8 +12,9 @@ Voice commands from a phone switch a 12V bulb and fan.
 - 1k and 2k resistors
 
 ## How it works
-- The app sends recognised text.
-- Commands: `light on`, `light off`, `fan on`, `fan off`, `all off`.
+- The app sends recognised text to the HC-05.
+- The Uno sets bulb brightness and fan speed with PWM through the L298N.
+- Commands: `day mode`, `night mode`, `sleep mode`, `light off`, `fan on`, `speed 1`, `speed 2`, `speed 3`, `fan off`.
 
 ## Circuit diagram
 See [docs/wiring.md](docs/wiring.md).
@@ -23,7 +24,7 @@ See [docs/wiring.md](docs/wiring.md).
 - [`docs/wiring.md`](docs/wiring.md)
 
 ## Setup
-1. Keep ENA and ENB jumpers fitted.
+1. Remove the ENA and ENB jumper caps. Disconnect the L298N 5V wire to the Uno while USB is connected.
 2. Pair HC-05 (PIN is often 1234 or 0000).
 3. Test commands one by one.
 

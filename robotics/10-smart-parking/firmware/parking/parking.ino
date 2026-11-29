@@ -39,9 +39,8 @@ void loop() {
     else { show("Parking full"); delay(2000); }
     show("Welcome");
   } else if (digitalRead(EXIT) == LOW) {
-    if (freeSlots < TOTAL) freeSlots++;
-    show("Car leaving");
-    passCar(EXIT);
+    if (freeSlots < TOTAL) { freeSlots++; show("Car leaving"); passCar(EXIT); }
+    else { show("Already empty"); delay(2000); }
     show("Welcome");
   }
 }

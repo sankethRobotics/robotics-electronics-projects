@@ -15,8 +15,9 @@ long distanceCm() {
   digitalWrite(TRIG, LOW); delayMicroseconds(2);
   digitalWrite(TRIG, HIGH); delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
-  long us = pulseIn(ECHO, HIGH, 25000);
-  return us ? us / 58 : 400;
+  // Open space gives a long echo (about 38 ms). No pulse at all means a sensor fault: treat as blocked.
+  long us = pulseIn(ECHO, HIGH, 60000);
+  return us ? us / 58 : 0;
 }
 
 void readCommands() {
@@ -44,16 +45,31 @@ void setup() {
   esp.setTimeout(50);
 }
 
+// Waits while still reading commands. Returns false on STOP or a lost link.
+bool waitRunning(unsigned long ms) {
+  unsigned long start = millis();
+  while (millis() - start < ms) {
+    readCommands();
+    if (!running || millis() - lastCmd > 2000) {
+      drive(0, 0, 0, 0);
+      neck.write(90);
+      return false;
+    }
+    delay(5);
+  }
+  return true;
+}
+
 void avoid() {
   drive(0, 0, 0, 0);
-  neck.write(160); delay(400);
+  neck.write(160); if (!waitRunning(400)) return;
   long left = distanceCm();
-  neck.write(20); delay(500);
+  neck.write(20); if (!waitRunning(500)) return;
   long right = distanceCm();
-  neck.write(90); delay(300);
+  neck.write(90); if (!waitRunning(300)) return;
   if (left > right) drive(0, 1, 1, 0);
   else drive(1, 0, 0, 1);
-  delay(450);
+  if (!waitRunning(450)) return;
   drive(0, 0, 0, 0);
 }
 

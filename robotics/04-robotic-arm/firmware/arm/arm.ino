@@ -13,6 +13,13 @@ void writeJoint(int j, int angle) {
   pwm.writeMicroseconds(j, map(angle, 0, 180, MIN_US, MAX_US));
 }
 
+bool isNumber(const String &s) {
+  if (s.length() == 0 || s.length() > 3) return false;
+  for (unsigned int i = 0; i < s.length(); i++)
+    if (!isDigit(s[i])) return false;
+  return true;
+}
+
 void setup() {
   bt.begin(9600);
   bt.setTimeout(100);
@@ -26,8 +33,13 @@ void loop() {
     String s = bt.readStringUntil('\n');
     int comma = s.indexOf(',');
     if (comma > 0) {
-      int j = s.substring(0, comma).toInt();
-      if (j >= 0 && j < N) target[j] = constrain(s.substring(comma + 1).toInt(), 10, 170);
+      String joint = s.substring(0, comma), angle = s.substring(comma + 1);
+      joint.trim();
+      angle.trim();
+      if (isNumber(joint) && isNumber(angle)) {
+        int j = joint.toInt();
+        if (j < N) target[j] = constrain(angle.toInt(), 10, 170);
+      }
     }
   }
   for (int j = 0; j < N; j++) {

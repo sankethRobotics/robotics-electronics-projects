@@ -69,7 +69,7 @@ void handleAlerts(bool flame, bool smoke) {
   bool sendingFlame = smsStep != 0 && smsType == SMS_FLAME;
   if (flame && !sendingFlame && cooledDown(SMS_FLAME)) flameQueued = true;
 
-  if (smsStep != 0) return;
+  if (smsStep != 0 || millis() < WARMUP_MS) return;
   if (flameQueued) {
     flameQueued = false;
     startSms(SMS_FLAME);
@@ -116,15 +116,13 @@ void setup() {
 
   Serial.begin(9600);
   gsm.begin(9600);
-  Serial.println(F("Warming up smoke sensor"));
-  delay(30000);
-  Serial.println(F("Ready"));
+  Serial.println(F("Flame response active. Smoke and SMS start after warm-up."));
 }
 
 void loop() {
   bool left  = confirmed(PIN_FLAME_LEFT, FLAME_ACTIVE, leftCount);
   bool right = confirmed(PIN_FLAME_RIGHT, FLAME_ACTIVE, rightCount);
-  bool smoke = confirmed(PIN_SMOKE, SMOKE_ACTIVE, smokeCount);
+  bool smoke = millis() >= WARMUP_MS && confirmed(PIN_SMOKE, SMOKE_ACTIVE, smokeCount);
 
   if (left && right) {
     stopMotors();

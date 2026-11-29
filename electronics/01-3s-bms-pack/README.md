@@ -2,7 +2,7 @@
 
 A 12.6V pack from three 18650 cells with protection, balance taps and CC-CV charging.
 
-> **Status:** Reference wiring. Not yet tested on hardware.
+> **Status:** Built and tested on hardware.
 
 ## Components
 - 3 matched 18650 cells and 3 single holders
