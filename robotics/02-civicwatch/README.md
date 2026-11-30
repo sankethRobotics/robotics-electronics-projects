@@ -2,7 +2,7 @@
 
 An indoor cleaning robot controlled from a web server, plus a public garbage reporting form.
 
-> **Status:** Updated after testing; retest needed.
+> **Status:** Built and tested on hardware.
 
 ## Components
 - Arduino Uno, ESP32

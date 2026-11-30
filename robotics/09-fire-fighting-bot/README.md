@@ -2,7 +2,7 @@
 
 A two-motor robot that turns towards a flame, sprays water with a pump and sends an SMS alert.
 
-> **Status:** Updated after testing; retest needed.
+> **Status:** Built and tested on hardware.
 
 ## Features
 - Two flame sensors for left/right direction

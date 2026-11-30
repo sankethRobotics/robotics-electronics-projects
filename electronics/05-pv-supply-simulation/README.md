@@ -2,7 +2,7 @@
 
 A MATLAB script showing PV characteristics and maximum power point tracking, as a starting point for a single-phase PV supply study.
 
-> **Status:** Run in GNU Octave; not yet run in MATLAB.
+> **Status:** Simulation run in MATLAB and GNU Octave.
 
 ## Components
 - MATLAB (base only)

@@ -2,7 +2,7 @@
 
 Measures DC electricity use per load and water volume, switches loads with relays and sends readings through an ESP32 to a local server.
 
-> **Status:** Updated after testing; retest needed.
+> **Status:** Built and tested on hardware.
 
 ## Components
 - Arduino Uno, ESP32 dev module
